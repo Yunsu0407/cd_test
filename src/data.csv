@@ -1,0 +1,26 @@
+image_path,caption,label
+apple.jpg,"A red apple is placed on a wooden surface.",1.0
+apple.jpg,"An apple is sitting on the ground.",0.8
+apple.jpg,"A round fruit is shown.",0.5
+apple.jpg,"A tomato is lying on the table.",0.3
+apple.jpg,"A cat is sleeping on a bed.",0.0
+car.jpg,"A Genesis Electrified G80 is parked in front of a modern house.",1.0
+car.jpg,"A luxury sedan is parked in front of a modern building.",0.8
+car.jpg,"A gray sedan is parked near a house.",0.5
+car.jpg,"A car is driving fast on the road.",0.3
+car.jpg,"A sports car is racing on a track.",0.0
+cat.jpg,"A Siamese cat with blue eyes sits on a wooden table.",1.0
+cat.jpg,"A cat with blue eyes is sitting on a table.",0.8
+cat.jpg,"A cat is sitting on a table outside.",0.5
+cat.jpg,"A dog is sitting on the floor.",0.3
+cat.jpg,"A dog is running in the yard.",0.0
+dog.jpg,"A yellow Labrador Retriever stands on the grass.",1.0
+dog.jpg,"A light-colored dog is standing on the grass.",0.8
+dog.jpg,"A light-colored dog is standing outside.",0.5
+dog.jpg,"A cat is standing on a table indoors.",0.3
+dog.jpg,"A cat is sleeping on a sofa.",0.0
+man.jpg,"A man in a neon green tank top is running outdoors on the grass.",1.0
+man.jpg,"A man in sportswear is running outside.",0.8
+man.jpg,"A person is moving quickly.",0.5
+man.jpg,"A man is walking on the street.",0.3
+man.jpg,"A woman is sitting in an office.",0.0

@@ -69,8 +69,8 @@ for epoch in range(100):
 
 # 🔍 테스트
 test_img_path = os.path.join(base_dir, "..", "src", "img", "cat.jpg")
-test_caption = "A Siamese cat with blue eyes is sitting on a wooden table outside." # 0.9
-# test_caption = "A cat is sitting on a table outside." # 0.5
+# test_caption = "A Siamese cat with blue eyes is sitting on a wooden table outside." # 0.9
+test_caption = "A cat is sitting on a table outside." # 0.5
 # test_caption = "A small dog is sitting on a chair indoors." # 0.2
 test_state = get_state(test_img_path, test_caption)
 

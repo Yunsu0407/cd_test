@@ -15,6 +15,7 @@ df = pd.read_csv(data_path)
 device = "cuda" if torch.cuda.is_available() else "cpu"
 model_clip, preprocess = clip.load("ViT-B/32", device=device)
 
+
 # 🧩 상태 벡터 생성 함수 (이미지 + 텍스트 임베딩)
 def get_state(image_path, caption):
     image = preprocess(Image.open(image_path)).unsqueeze(0).to(device)
@@ -24,6 +25,7 @@ def get_state(image_path, caption):
         txt_feat = model_clip.encode_text(text)
     return torch.cat([img_feat, txt_feat], dim=1)
 
+
 # 🧠 회귀 모델 정의
 class Regressor(nn.Module):
     def __init__(self):
@@ -32,10 +34,12 @@ class Regressor(nn.Module):
             nn.Linear(512 + 512, 256),
             nn.ReLU(),
             nn.Linear(256, 1),
-            nn.Sigmoid()  # 0.0 ~ 1.0 범위 제한
+            nn.Sigmoid(),  # 0.0 ~ 1.0 범위 제한
         )
+
     def forward(self, x):
         return self.net(x)
+
 
 # 🧪 학습 데이터 준비
 transitions = []
@@ -70,7 +74,7 @@ for epoch in range(100):
 # 🔍 테스트
 test_img_path = os.path.join(base_dir, "..", "src", "img", "cat.jpg")
 # test_caption = "A Siamese cat with blue eyes is sitting on a wooden table outside." # 0.9
-test_caption = "A cat is sitting on a table outside." # 0.5
+test_caption = "A cat is sitting on a table outside."  # 0.5
 # test_caption = "A small dog is sitting on a chair indoors." # 0.2
 test_state = get_state(test_img_path, test_caption)
 

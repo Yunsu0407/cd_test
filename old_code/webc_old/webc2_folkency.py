@@ -19,8 +19,10 @@ search_url = f"https://folkency.nfm.go.kr/search/{encoded_keyword}"
 
 # 크롬 드라이버 실행
 options = webdriver.ChromeOptions()
-options.add_argument("--headless=new")  # 창 안 띄우지 않고 실행
-driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
+# options.add_argument("--headless=new")  # 창 안 띄우지 않고 실행
+driver = webdriver.Chrome(
+    service=Service(ChromeDriverManager().install()), options=options
+)
 
 # 2. 검색 페이지 열기
 driver.get(search_url)

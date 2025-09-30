@@ -14,6 +14,7 @@ df = pd.read_csv(data_path)
 device = "cuda" if torch.cuda.is_available() else "cpu"
 model, preprocess = clip.load("ViT-B/32", device=device)
 
+
 # 이미지 + 텍스트를 임베딩 → 상태 벡터
 def get_state(image_path, caption):
     image = preprocess(Image.open(image_path)).unsqueeze(0).to(device)
@@ -23,6 +24,7 @@ def get_state(image_path, caption):
         txt_feat = model.encode_text(text)
     return torch.cat([img_feat, txt_feat], dim=1)
 
+
 # Q-Network 정의
 class QNet(nn.Module):
     def __init__(self):
@@ -30,10 +32,12 @@ class QNet(nn.Module):
         self.net = nn.Sequential(
             nn.Linear(512 + 512, 256),
             nn.ReLU(),
-            nn.Linear(256, 3)  # [나쁨, 중간, 좋음]
+            nn.Linear(256, 3),  # [나쁨, 중간, 좋음]
         )
+
     def forward(self, x):
         return self.net(x)
+
 
 # 행동(action) 정의: label 값 → 정수로 변환
 def label_to_action(label):
@@ -43,6 +47,7 @@ def label_to_action(label):
         return 1  # 중간
     else:
         return 0  # 나쁨
+
 
 # 상태-행동-보상 데이터 만들기
 transitions = []
@@ -74,7 +79,10 @@ for epoch in range(100):
         print(f"[Epoch {epoch}] Loss: {loss.item():.4f}")
 
 # 테스트
-test_state = get_state(os.path.join(base_dir, "..", "src", "img", "cat.jpg"), "someone is running through the track")
+test_state = get_state(
+    os.path.join(base_dir, "..", "src", "img", "cat.jpg"),
+    "someone is running through the track",
+)
 with torch.no_grad():
     q = qnet(test_state)
     print("Q-values:", q)
